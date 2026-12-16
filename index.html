@@ -159,6 +159,47 @@ header button{font-size:13px;padding:8px}header .wrap{gap:8px;min-height:60px}.h
 .sortheads button{font-size:13px;padding:0 7px}.segment{padding:14px}.fare{padding:14px 9px;border-top:1px solid #dce0e3}.fare svg{display:none}
 .times{font-size:20px}.controls{margin:8px 0}.hint{padding:16px 8px}.hint button{display:block;margin:6px 0}
 }
+.dropdown{max-height:220px;overflow-y:auto}
+.hint{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.hint span:last-of-type{display:block;width:100%;letter-spacing:.4px;font-size:13px}
+.notice{margin-top:28px;color:#395b74;gap:7px}
+.notice>span:first-child{font-size:19px;color:var(--link)}
+.days s{color:#a7afb6;text-decoration:none}
+#toggle{flex-wrap:wrap}
+#toggle span{display:flex;align-items:center;gap:5px}
+#fareBasis{align-self:end;font-size:14px;color:var(--gray);padding:0 12px 12px 0}
+#strip button[aria-pressed=true]::after{width:70%;max-width:74px}
+.controls{gap:8px}
+.controls>div{min-width:0}.sort-button,#count{flex-shrink:0}
+.fare{padding:18px 14px}
+.fare small{display:block;font-size:14px;margin-top:8px;line-height:1.3;color:#445b71}
+.fare.active{background:#f2f8ff}.fare.active:hover{background:#e4f1ff}
+.times sup{font-size:.64em;color:var(--blue);margin-left:2px}
+#filterDialog{width:min(520px,95vw);max-height:93dvh;overflow:auto}
+#preferences .check{margin:17px 0 0;gap:9px}
+#preferences label:not(.check){margin:16px 0 5px;font-size:15px}
+.prefgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.prefgrid>div{min-width:0}
+.prefgrid input{width:100%;padding:0 10px;height:44px;border:1px solid #74889b;border-radius:4px}
+.money{position:relative}
+.money::before{content:"$";position:absolute;left:11px;top:11px;color:#52687b}
+#cap{padding-left:25px}
+#preferences .explain{margin:7px 0 0;font-size:13px;color:#53677b}
+#preferences footer{position:sticky;bottom:0;background:#fff;margin-top:19px;padding:15px 0}
+#preferences{padding-bottom:4px}
+#filterError{font-size:14px;color:#ae351e}
+@media(max-width:830px){
+.fare{padding:14px 9px}.fare small{font-size:12px}.fare svg{display:none}
+#toggle{gap:12px;padding:10px 12px}
+}
+@media(max-width:650px){
+#fareBasis{padding:0 0 10px;font-size:13px}
+#toggle span{padding-left:6px}#toggle{gap:6px}
+#toggle svg{display:none}
+#preferences{padding:20px 18px 0}.prefgrid{gap:8px}
+#preferences label:not(.check){font-size:13px}.box h2{font-size:23px}
+.hint{display:block;padding:14px 10px;font-size:13px}.hint span{display:block;margin-bottom:5px}
+}
 </style>
 </head>
 <body>
@@ -171,7 +212,7 @@ header button{font-size:13px;padding:8px}header .wrap{gap:8px;min-height:60px}.h
 <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.5"/><rect x="3" y="14" width="18" height="8" rx="4"/></symbol>
 <symbol id="tune" viewBox="0 0 24 24"><path d="M2 5h10m6 0h4M2 12h3m6 0h11M2 19h10m6 0h4"/><circle cx="15" cy="5" r="2.6"/><circle cx="8" cy="12" r="2.6"/><circle cx="15" cy="19" r="2.6"/></symbol>
 </svg>
-<div class="demo"><b>DEMO ONLY</b>Saved results from December 16, 2026. Fares are illustrative. No booking.</div>
+<div class="demo"><b>DEMO ONLY</b>Simulated and saved flights. No live fares or booking.</div>
 <header><div class="wrap">
 <div class="brand">American Airlines<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#0879be" d="M2 4h11q5 0 8 5l9 12H19q-5 0-8-5z"/><path fill="#b81330" d="M18 30q4-6 12-4l14 18H32q-5 0-8-5z"/><path fill="#adbbc3" d="M15 27q5-10 20-5-9 0-14 10z"/></svg></div>
 <div class="nav" aria-hidden="true"><span>Plan travel</span><span>Travel information</span><span>AAdvantage®</span></div>
@@ -184,26 +225,26 @@ header button{font-size:13px;padding:8px}header .wrap{gap:8px;min-height:60px}.h
 <form id="reservationFlightSearchForm" novalidate autocomplete="off">
 <div class="fam"><span>Flight</span><span>Vacation packages</span><span>Hotel ↗</span><span>Car ↗</span><span>Cruise ↗</span><span>Experiences »</span><small>Travel inspiration with AI℠ ↗</small></div>
 <div class="trip">
-<label><input type="radio" name="tripType" id="flightSearchForm.tripType.roundTrip" checked aria-label="Search flights round trip">Round trip</label>
-<label><input type="radio" name="tripType" id="flightSearchForm.tripType.oneWay" aria-label="Search flights one way">One way</label>
+<label><input type="radio" name="tripType" id="flightSearchForm.tripType.roundTrip" aria-label="Search flights round trip">Round trip</label>
+<label><input type="radio" name="tripType" id="flightSearchForm.tripType.oneWay" checked aria-label="Search flights one way">One way</label>
 <label><input type="checkbox" name="redeemMiles" id="flightSearchForm.tripType.redeemMiles">Redeem miles</label>
 </div>
 <div class="fields">
 <div class="control">
 <label for="reservationFlightSearchForm.originAirport">From</label>
-<input type="text" id="reservationFlightSearchForm.originAirport" name="originAirport" class="aaAutoComplete ui-autocomplete-input" value="NYC" placeholder="City or airport" aria-label="From From NYC" aria-autocomplete="list" aria-expanded="false" aria-controls="origins" spellcheck="false">
+<input type="text" id="reservationFlightSearchForm.originAirport" name="originAirport" class="aaAutoComplete ui-autocomplete-input" placeholder="City or airport" aria-label="From" aria-autocomplete="list" aria-expanded="false" aria-controls="origins" spellcheck="false">
 <button class="icon" type="button" aria-label="From airport look up" id="fromPick"><svg aria-hidden="true"><use href="#glass"/></svg></button>
 <ul class="dropdown" id="origins" role="listbox" aria-label="From airports" hidden></ul>
 </div>
 <div class="control">
 <label for="reservationFlightSearchForm.destinationAirport">To</label>
-<input type="text" id="reservationFlightSearchForm.destinationAirport" name="destinationAirport" class="aaAutoComplete ui-autocomplete-input" placeholder="City or airport" aria-label="To To" aria-autocomplete="list" aria-expanded="false" aria-controls="destinations" spellcheck="false">
+<input type="text" id="reservationFlightSearchForm.destinationAirport" name="destinationAirport" class="aaAutoComplete ui-autocomplete-input" placeholder="City or airport" aria-label="To" aria-autocomplete="list" aria-expanded="false" aria-controls="destinations" spellcheck="false">
 <button class="icon" type="button" aria-label="To airport look up" id="toPick"><svg aria-hidden="true"><use href="#glass"/></svg></button>
 <ul class="dropdown" id="destinations" role="listbox" aria-label="To airports" hidden></ul>
 </div>
 <div class="control">
 <label for="flightSearchForm.adultOrSeniorPassengerCount">Number of passengers</label>
-<select id="flightSearchForm.adultOrSeniorPassengerCount" name="adultOrSeniorPassengerCount" aria-label="Number of passengers Number of passengers 1"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select>
+<select id="flightSearchForm.adultOrSeniorPassengerCount" name="adultOrSeniorPassengerCount" aria-label="Number of passengers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select>
 </div>
 <div class="control">
 <label for="aa-leavingOn">Depart</label>
@@ -222,20 +263,19 @@ header button{font-size:13px;padding:8px}header .wrap{gap:8px;min-height:60px}.h
 <div class="footlinks"><span>Bag and optional fees »</span><span>Advanced / Multi-city search »</span></div>
 </form>
 </div>
-<p class="hint">Recorded search &nbsp; JFK to DFW, one way, January 14, 2027, 1 passenger, cash.<button id="example" type="button">Fill example</button></p>
+<p class="hint"><span>One way, 1–9 passengers, cash fares</span><span id="window"></span><span id="routes"></span></p>
 </main>
 <main id="results" hidden tabindex="-1">
 <div class="modifybar"><div class="wrap">
-<button id="toggle" class="oneway" aria-label="Modify search collapsed, JFK To DFW , Jan 14 , 1 Passenger, Click to modify your search"><b>JFK &nbsp; → &nbsp; DFW</b><span><svg aria-hidden="true"><use href="#date"/></svg> Jan 14</span><span><svg aria-hidden="true"><use href="#person"/></svg> 1</span><b><svg aria-hidden="true"><use href="#glass"/></svg> Modify <svg aria-hidden="true"><use href="#down"/></svg></b></button>
-</div></div>
+<button id="toggle" class="oneway"></button></div></div>
 <div id="choose" class="wrap">
 <h1 class="choose-flights-header" id="header">Choose flights</h1>
 <div class="tripinfo">
-<div><h2 class="trip-heading"><small>DEPART</small>New York, NY to Dallas/Fort Worth, TX</h2>
-<time datetime="2027-01-14">Thursday, January 14, 2027</time></div>
+<div><h2 class="trip-heading"><small>DEPART</small><span id="route"></span></h2>
+<time id="tripdate"></time></div>
 <div class="unit" role="group" aria-label="Show price in"><span>Cash</span><button id="miles">Miles</button></div>
 </div>
-<p class="notice"><span style="font-size:20px">ⓘ</span> American Airlines flights may be listed first.</p>
+<p class="notice"><span aria-hidden="true">ⓘ</span><span id="source"></span></p>
 <section class="ribbon" aria-label="Flights carousel">
 <button aria-label="Previous" id="earlier">‹</button><div id="strip"></div><button aria-label="Next" id="later">›</button>
 </section>
@@ -243,26 +283,36 @@ header button{font-size:13px;padding:8px}header .wrap{gap:8px;min-height:60px}.h
 <button class="sort-button" id="filters"><svg aria-hidden="true"><use href="#tune"/></svg>Sort &amp; filter</button>
 <span id="applied">None selected</span></div><span role="status" id="count"></span></div>
 <div class="sortheads matrix" role="group" aria-label="Sorting options">
-<div></div><button id="sort-by-MAIN">Main</button><button id="sort-by-MAIN_EXTRA">Main Extra</button><button id="sort-by-PREMIUM">Premium</button>
+<div id="fareBasis"></div><button id="sort-by-MAIN">Main</button><button id="sort-by-MAIN_EXTRA">Main Extra</button><button id="sort-by-PREMIUM">Premium</button>
 </div>
 <div id="flights"></div>
 <div id="noMatch" hidden><p>No flights match your filters.</p><button id="clearResults">Clear filters</button></div>
-<p id="terms">Saved one-way fares in USD per person. All times are local. Prices and availability may have changed.</p>
+<p id="terms">One-way fares in USD per person. All times are local to each airport. +1 indicates arrival the following day. This demo ends at fare comparison.</p>
 </div>
 </main>
 <dialog aria-labelledby="filterTitle" id="filterDialog">
-<form method="dialog" class="box" id="preferences">
+<form method="dialog" class="box" id="preferences" novalidate>
 <div class="line"><h2 id="filterTitle">Sort &amp; filter</h2><button class="x" type="button" aria-label="Close" data-dismiss>×</button></div>
 <label for="sort">Sort by</label>
 <select id="sort"><option value="listed">Recommended</option><option value="earliest">Departure time, earliest first</option><option value="arrival">Arrival time, earliest first</option><option value="duration">Shortest travel time</option><option value="0+">Main, low to high</option><option value="1+">Main Extra, low to high</option><option value="2+">Premium, low to high</option><option value="0-">Main, high to low</option><option value="1-">Main Extra, high to low</option><option value="2-">Premium, high to low</option></select>
-<h3>Stops</h3><label class="check"><input type="checkbox" id="direct">Nonstop only</label>
-<label for="cutoff">Depart after</label><select id="cutoff"><option value="-1">Any time</option></select>
+<label class="check"><input type="checkbox" id="direct">Nonstop only</label>
+<div class="prefgrid">
+<div><label for="cutoff">Depart after</label><input type="text" id="cutoff" placeholder="Any time" autocomplete="off" aria-describedby="timesHint"></div>
+<div><label for="deadline">Arrive before</label><input type="text" id="deadline" placeholder="Any time" autocomplete="off" aria-describedby="timesHint"></div>
+</div>
+<p id="timesHint" class="explain">Use local times like 3:00 PM. Arrival limits apply on the departure date.</p>
+<div class="prefgrid">
+<div><label for="cabin">Cabin</label><select id="cabin"><option value="0">Main</option><option value="1">Main Extra</option><option value="2">Premium</option></select></div>
+<div><label for="cap">Max price per person</label><div class="money"><input type="number" min="0" step="0.01" id="cap" inputmode="decimal" placeholder="No limit"></div></div>
+</div>
+<p class="explain">The price limit applies to the selected cabin in USD.</p>
+<p id="filterError" hidden role="alert"></p>
 <footer class="line"><button type="button" id="clear">Clear all</button><button class="primary" type="submit" id="apply">Apply</button></footer>
 </form>
 </dialog>
 <dialog id="info" aria-labelledby="infoTitle"><div class="box">
 <div class="line"><h2 id="infoTitle"></h2><button class="x" type="button" aria-label="Close" data-dismiss>×</button></div>
-<p id="infoText"></p><footer class="line"><small>Saved results only</small><button type="button" class="primary" data-dismiss>Done</button></footer>
+<p id="infoText"></p><footer class="line"><small>Demo only</small><button type="button" class="primary" data-dismiss>Done</button></footer>
 </div></dialog>
 <script id="snapshot" type="application/json">
 {"asOf":"2026-12-16","origin":"JFK","destination":"DFW","departure":"01/14/2027","passengers":1,"currency":"USD","weekStartingJan8":[434,384,434,434,384,384,434,434,384,434,434,384,384],
@@ -294,12 +344,136 @@ header button{font-size:13px;padding:8px}header .wrap{gap:8px;min-height:60px}.h
 </script>
 <script>
 "use strict";
-// All values rendered into HTML below are from the fixed, public results snapshot above.
-// No arbitrary query, stored session or network request is used.
 const $=id=>document.getElementById(id);
 const data=JSON.parse($('snapshot').textContent);
 const form=$('reservationFlightSearchForm'), one=$('flightSearchForm.tripType.oneWay'),from=$('reservationFlightSearchForm.originAirport'),to=$('reservationFlightSearchForm.destinationAirport'),depart=$('aa-leavingOn'),cal=$('calendar'),select=$('flightSearchForm.adultOrSeniorPassengerCount');
-const airports={JFK:'New York John F Kennedy Intl, NY',DFW:'Dallas Fort Worth International, TX',NYC:'New York, NY (All Airports)',LGA:'New York LaGuardia, NY',EWR:'Newark Liberty Intl, NJ'};
+// The demo never requests inventory. Only the original saved search uses the snapshot.
+// UTC day numbers keep the day picker and schedule stable across device time zones.
+const dayMs=86400000, pad=v=>String(v).padStart(2,'0');
+function parseDay(value){
+  const match=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value.trim());
+  if(!match)return NaN;
+  const [,m,d,y]=match.map(Number),stamp=Date.UTC(y,m-1,d),date=new Date(stamp);
+  return date.getUTCFullYear()===y&&date.getUTCMonth()===m-1&&date.getUTCDate()===d?stamp/dayMs:NaN;
+}
+const calendarDay=n=>new Date(n*dayMs);
+const fmt=n=>{const d=calendarDay(n);return pad(d.getUTCMonth()+1)+'/'+pad(d.getUTCDate())+'/'+d.getUTCFullYear()};
+const iso=n=>calendarDay(n).toISOString().slice(0,10);
+const pretty=(n,options)=>calendarDay(n).toLocaleDateString('en-US',{...options,timeZone:'UTC'});
+const fullDate=n=>pretty(n,{month:'long',day:'numeric',year:'numeric'});
+const shortDate=n=>pretty(n,{month:'short',day:'numeric'});
+const firstDay=parseDay(new Date().toLocaleDateString('en-US',{timeZone:'America/New_York'})),lastDay=firstDay+90;
+const replayDay=parseDay(data.departure);
+const inRange=day=>day>=firstDay&&day<=lastDay;
+const airports={
+  JFK:['New York John F Kennedy Intl, NY','New York, NY','New_York',40.64,-73.78],
+  DFW:['Dallas Fort Worth International, TX','Dallas/Fort Worth, TX','Chicago',32.90,-97.04],
+  LAX:['Los Angeles International, CA','Los Angeles, CA','Los_Angeles',33.94,-118.41],
+  MIA:['Miami International, FL','Miami, FL','New_York',25.80,-80.29],
+  ORD:["Chicago O'Hare International, IL",'Chicago, IL','Chicago',41.98,-87.90],
+  CLT:['Charlotte Douglas International, NC','Charlotte, NC','New_York',35.21,-80.94],
+  PHX:['Phoenix Sky Harbor International, AZ','Phoenix, AZ','Phoenix',33.44,-112.01],
+  SFO:['San Francisco International, CA','San Francisco, CA','Los_Angeles',37.62,-122.38]
+};
+const codes=Object.keys(airports),cols=['Main','Main Extra','Premium'];
+const airportLabel=code=>airports[code][0];
+const clockTime=minutes=>{const t=minutes%1440;return (Math.floor(t/60)%12||12)+':'+pad(t%60)+(t<720?' AM':' PM')};
+function readClock(value){
+  if(!value.trim()||/^any time$/i.test(value.trim()))return null;
+  const match=/^(\d{1,2})(?::([0-5]\d))?\s*(AM|PM)?$/i.exec(value.trim());
+  if(!match)return NaN;
+  const h=+match[1], meridiem=(match[3]||'').toUpperCase();
+  if(meridiem?(h<1||h>12):(h>23||!match[2]))return NaN;
+  return ((meridiem?h%12:h)+(meridiem==='PM'?12:0))*60+Number(match[2]||0);
+}
+const elapsed=mins=>Math.floor(mins/60)+'h '+(mins%60)+'m';
+const cash=n=>'$'+n.toLocaleString('en-US');
+const isReplay=t=>t.origin===data.origin&&t.destination===data.destination&&t.day===replayDay&&t.passengers===data.passengers;
+function searchError(t){
+  if(!codes.includes(t.origin)||!codes.includes(t.destination))return 'Choose an airport from the demo list: '+codes.join(', ')+'.';
+  if(t.origin===t.destination)return 'Choose a different destination. The two airports must be different.';
+  if(!Number.isInteger(t.passengers)||t.passengers<1||t.passengers>9)return 'Choose 1 to 9 passengers.';
+  if(!Number.isInteger(t.day))return 'Enter a valid departure date in mm/dd/yyyy format.';
+  if(!inRange(t.day)&&!isReplay(t))return 'Choose a departure date between '+fmt(firstDay)+' and '+fmt(lastDay)+'.';
+  return '';
+}
+const snapshotRows=data.flights.map(([dep,arr,duration,via,planes,main,extra,premium,layover],index)=>{
+  const [h,m]=duration.match(/\d+/g).map(Number);
+  return {index,dep,arr,duration,via,legs:planes.split('/').map(x=>x.split(' ')),layover,
+    fares:[main,extra,premium],earliest:readClock(dep),arrival:readClock(arr),minutes:h*60+m};
+});
+// Seed the schedule with route and travel date, independent of the time of search and party size.
+function seeded(key){
+  let seed=2166136261;
+  for(const c of key)seed=Math.imul(seed^c.charCodeAt(0),16777619);
+  return count=>{
+    seed=(seed+0x6d2b79f5)|0;
+    let t=Math.imul(seed^(seed>>>15),1|seed);
+    t=(t+Math.imul(t^(t>>>7),61|t))^t;
+    return Math.floor((((t^(t>>>14))>>>0)/4294967296)*count);
+  };
+}
+const distances={};
+function miles(a,b){
+  const key=a+b;
+  if(distances[key])return distances[key];
+  const rad=Math.PI/180,latA=airports[a][3]*rad,latB=airports[b][3]*rad;
+  const chord=Math.sin((latA-latB)/2)**2+Math.cos(latA)*Math.cos(latB)*Math.sin((airports[a][4]-airports[b][4])*rad/2)**2;
+  return distances[key]=Math.round(7918*Math.asin(Math.sqrt(chord)));
+}
+const zoneClocks=new Map();
+function localParts(code,utcMinute){
+  const zone=airports[code][2];
+  if(!zoneClocks.has(zone))zoneClocks.set(zone,new Intl.DateTimeFormat('en-US',{
+    timeZone:'America/'+zone,year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+  }));
+  const parts=Object.fromEntries(zoneClocks.get(zone).formatToParts(new Date(utcMinute*60000)).map(p=>[p.type,+p.value]));
+  return Date.UTC(parts.year,parts.month-1,parts.day)/60000+parts.hour*60+parts.minute;
+}
+function syntheticRows({origin:a,destination:b,day}){
+  const random=seeded(a+b+':'+day),distance=miles(a,b),weekday=calendarDay(day).getUTCDay();
+  const count=8+random(13),direct=Math.min(count-2,5+random(4));
+  const points=['DFW','CLT','ORD','PHX','LAX','MIA'].filter(k=>k!==a&&k!==b);
+  const detour=k=>miles(a,k)+miles(k,b);
+  points.sort((x,y)=>detour(x)-detour(y));
+  const hubs=points.filter(k=>detour(k)<=detour(points[0])+460).slice(0,3);
+  const baseFare=Math.round(50+distance*0.067)+[54,24,0,4,26,63,6][weekday]+random(33);
+  const block=(from,to)=>Math.round(40+miles(from,to)/(airports[from][4]>airports[to][4]?7.35:8.2))+random(16);
+  const route=codes.indexOf(a)*codes.length+codes.indexOf(b);
+  const aircraftTypes=['738','7M8','321','319'];
+  const leg=n=>[String(100+route*52+n),aircraftTypes[random(aircraftTypes.length)]];
+  // All departures are after the local DST transition hour. Resolve arrival at its own instant.
+  const noonUtc=day*1440+12*60,originOffset=localParts(a,noonUtc)-noonUtc;
+  const rows=[];
+  for(let index=0;index<count;index++){
+    const nonstop=index<direct,via=nonstop?'':hubs[(index-direct)%hubs.length];
+    const slot=nonstop?index:index-direct,total=nonstop?direct:count-direct;
+    const earliest=330+Math.round(slot*(nonstop?868:725)/(total-1))+random(40);
+    const connection=nonstop?0:52+random(94);
+    const minutes=nonstop?block(a,b):block(a,via)+connection+block(via,b);
+    const arrival=localParts(b,day*1440+earliest-originOffset+minutes)-day*1440;
+    const legs=[leg(index*2)];
+    if(via)legs.push(leg(index*2+1));
+    const peak=(earliest>=420&&earliest<570)||(earliest>=930&&earliest<1120);
+    const main=baseFare+(nonstop?26:0)+(peak?28:0)+random(68);
+    const extra=main+34+Math.round(distance/47)+random(24);
+    const premium=extra+99+Math.round(distance/8)+random(90);
+    rows.push({index,dep:clockTime(earliest),arr:clockTime(arrival),duration:elapsed(minutes),via,legs,
+      layover:connection>=120,fares:[main,extra,premium],earliest,arrival,minutes});
+  }
+  return rows;
+}
+const inventory=t=>isReplay(t)?snapshotRows:syntheticRows(t);
+const initial={direct:false,after:null,before:null,cap:null,cabin:0,sort:'listed'};
+function selectRows(rows,{direct,after,before,cap,cabin,sort}){
+  const filtered=rows.filter(r=>(!direct||!r.via)&&(after===null||r.earliest>after)&&
+    (before===null||r.arrival<before)&&(cap===null||r.fares[cabin]<=cap));
+  const key={listed:'index',duration:'minutes',earliest:'earliest',arrival:'arrival'}[sort];
+  return filtered.sort((a,b)=>{
+    const order=key?a[key]-b[key]:(a.fares[+sort[0]]-b.fares[+sort[0]])*(sort[1]==='+'?1:-1);
+    return order||a.earliest-b.earliest||a.index-b.index;
+  });
+}
 const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
 function popup(title,text){
   $('infoTitle').textContent=title;$('infoText').textContent=text;$('info').showModal();
@@ -309,14 +483,14 @@ for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener(
 function airportsFor(input,menu,button){
   let options=[],active=-1;
   function close(){menu.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1}
-  function choose(code){input.value=code;close();input.focus()}
+  function choose(code){input.value=code;$('note').hidden=true;close();input.focus()}
   function open(all=false){
     const query=input.value.trim().toLowerCase();
-    options=Object.keys(airports).filter(k=>all||k.toLowerCase().startsWith(query)||airports[k].toLowerCase().includes(query));
+    options=codes.filter(k=>all||k.toLowerCase().startsWith(query)||airportLabel(k).toLowerCase().includes(query)||airports[k][1].toLowerCase().includes(query)||(k==='JFK'&&query==='nyc'));
     menu.replaceChildren();active=-1;
     if(!options.length||(!query&&!all))return close();
     options.forEach((k,i)=>{
-      const li=document.createElement('li');li.textContent=k+' - '+airports[k];li.id=menu.id+i;
+      const li=document.createElement('li');li.textContent=k+' - '+airportLabel(k);li.id=menu.id+i;
       li.setAttribute('role','option');li.setAttribute('aria-selected','false');
       li.onmousedown=e=>e.preventDefault();li.onclick=()=>choose(k);menu.append(li);
     });
@@ -332,6 +506,7 @@ function airportsFor(input,menu,button){
       active=(active<0?(e.key==='ArrowDown'?0:options.length-1):(active+(e.key==='ArrowDown'?1:-1)+options.length)%options.length);
       Array.from(menu.children).forEach((l,i)=>l.setAttribute('aria-selected',String(i===active)));
       input.setAttribute('aria-activedescendant',menu.id+active);
+      menu.children[active].scrollIntoView({block:'nearest'});
     }else if(e.key==='Enter'&&!menu.hidden){
       e.preventDefault();choose(options[Math.max(0,active)]);
     }
@@ -341,28 +516,40 @@ function airportsFor(input,menu,button){
 airportsFor(from,$('origins'),$('fromPick'));airportsFor(to,$('destinations'),$('toPick'));
 function syncTrip(){$('returnGroup').hidden=one.checked;$('aa-returningFrom').disabled=one.checked}
 form.onchange=syncTrip;form.oninput=()=>{$('note').hidden=true};
-const base=new Date(2026,11,1),firstDay=new Date(2026,11,16);let position=0;
-const fmt=d=>[d.getMonth()+1,d.getDate(),d.getFullYear()].map(x=>(''+x).padStart(2,'0')).join('/');
+$('window').textContent=fmt(firstDay)+' – '+fmt(lastDay);
+$('routes').textContent=codes.join('   /   ');
+const monthId=n=>calendarDay(n).getUTCFullYear()*12+calendarDay(n).getUTCMonth();
+const startingMonth=monthId(firstDay),endingMonth=monthId(lastDay);
+let position=startingMonth;
 function month(n){
-  const start=new Date(base.getFullYear(),base.getMonth()+n,1),last=new Date(start.getFullYear(),start.getMonth()+1,0);
-  let html='<div class="month"><h3>'+start.toLocaleDateString('en-US',{month:'long',year:'numeric'})+'</h3><div class="days">';
+  const start=Date.UTC(Math.floor(n/12),n%12,1)/dayMs,end=Date.UTC(Math.floor(n/12),n%12+1,1)/dayMs;
+  let html='<div class="month"><h3>'+pretty(start,{month:'long',year:'numeric'})+'</h3><div class="days">';
   for(const s of 'SMTWTFS')html+='<b>'+s+'</b>';
-  html+='<span></span>'.repeat(start.getDay());
-  for(let d=1;d<=last.getDate();d++){
-    const day=new Date(start.getFullYear(),start.getMonth(),d);
-    html+=day<firstDay?'<s>'+d+'</s>':'<button type="button" class="'+(fmt(day)===depart.value?'chosen':+day===+firstDay?'today':'')+'" aria-label="'+day.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'" data-date="'+fmt(day)+'">'+d+'</button>';
+  html+='<span></span>'.repeat(calendarDay(start).getUTCDay());
+  for(let day=start;day<end;day++){
+    const d=day-start+1;
+    const cls=day===parseDay(depart.value)?'chosen':day===firstDay?'today':'';
+    html+=!inRange(day)?'<s>'+d+'</s>':'<button type="button" class="'+cls+'" aria-label="'+fullDate(day)+'" data-date="'+fmt(day)+'">'+d+'</button>';
   }
-  return html+'</div></div>'
+  return html+'</div></div>';
 }
 function showCalendar(){
+  const end=endingMonth-(innerWidth>650?1:0);
+  position=Math.max(startingMonth,Math.min(position,end));
   cal.innerHTML='<div class="calgrid">'+month(position)+month(position+1)+'</div>'+
-    (position>0?'<button type="button" class="turn prev" aria-label="Previous month">‹</button>':'')+
-    '<button type="button" class="turn next" aria-label="Next month">›</button><div class="calnav"><button type="button" data-date="'+fmt(firstDay)+'">Today</button><button type="button" id="closeCal">Close</button></div>';
+    (position>startingMonth?'<button type="button" class="turn prev" aria-label="Previous month">‹</button>':'')+
+    (position<end?'<button type="button" class="turn next" aria-label="Next month">›</button>':'')+
+    '<div class="calnav"><button type="button" data-date="'+fmt(firstDay)+'">Today</button><button type="button" id="closeCal">Close</button></div>';
   cal.hidden=false;$('datePick').setAttribute('aria-expanded','true');cal.scrollIntoView({block:'nearest'});
 }
 function closeCalendar(){cal.hidden=true;$('datePick').setAttribute('aria-expanded','false')}
-$('datePick').onclick=()=>{if(!cal.hidden)return closeCalendar();position=0;showCalendar()};
-$('retPick').onclick=()=>popup('One-way search only','The saved search has no return flight. Select One way to use the recorded trip.');
+$('datePick').onclick=()=>{
+  if(!cal.hidden)return closeCalendar();
+  const day=parseDay(depart.value);
+  position=inRange(day)?monthId(day):startingMonth;
+  showCalendar();
+};
+$('retPick').onclick=()=>popup('One-way search only','Choose One way to explore flights in this demo.');
 cal.onclick=e=>{
   const button=e.target.closest('button');if(!button)return;
   if(button.classList.contains('turn')){position+=button.classList.contains('next')?1:-1;showCalendar();return}
@@ -371,103 +558,149 @@ cal.onclick=e=>{
 };
 document.addEventListener('click',e=>{if(!cal.contains(e.target)&&!$('datePick').contains(e.target)&&e.target.isConnected)closeCalendar()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!cal.hidden){closeCalendar();depart.focus()}});
-const cols=['Main','Main Extra','Premium'],heads=Array.from(document.querySelectorAll('.sortheads button'));
+const heads=Array.from(document.querySelectorAll('.sortheads button'));
 const aircraft={'738':'Boeing 737','7M8':'Boeing 737 MAX 8 Passenger','321':'Airbus A321','319':'Airbus A319','E75':'Embraer 175'};
-const toMins=time=>{const [h,m,ampm]=time.split(/[: ]/);return Number(h)%12*60+Number(m)+(ampm==='PM'?720:0)};
-const all=data.flights.map(([dep,arr,duration,via,planes,main,extra,premium,layover],index)=>({
-  index,dep,arr,duration,via,legs:planes.split('/').map(x=>x.split(' ')),layover,
-  fares:[main,extra,premium],earliest:toMins(dep),arrival:toMins(arr),minutes:toMins(arr)-toMins(dep)+60
-}));
-function selectRows(rows,{direct,after,sort}){
-  const filtered=rows.filter(r=>(!direct||!r.via)&&r.earliest>after);
-  const key={listed:'index',duration:'minutes',earliest:'earliest',arrival:'arrival'}[sort];
-  return filtered.sort((a,b)=>key?a[key]-b[key]:(a.fares[+sort[0]]-b.fares[+sort[0]])*(sort[1]==='+'?1:-1));
-}
-const initial={direct:false,after:-1,sort:'listed'};
-let state={...initial},offset=6;
-for(let h=0;h<24;h++)$('cutoff').add(new Option((h%12||12)+':00 '+(h<12?'AM':'PM'),String(60*h)));
-function selectInstructions(){return 'This replay contains one saved search. Choose One way, enter JFK to DFW on 01/14/2027 for 1 passenger and leave Redeem miles unchecked.'}
+let trip=null,all=[],state={...initial},stripStart=firstDay;
+const daysAcross=()=>innerWidth<=650?3:innerWidth<=830?5:7;
 function renderStrip(){
-  const n=innerWidth<=650?3:innerWidth<=830?5:7;
-  const start=Math.max(0,Math.min(13-n,offset-Math.floor(n/2)));
-  $('earlier').disabled=start===0;$('later').disabled=start+n===13;
-  $('strip').innerHTML=data.weekStartingJan8.slice(start,start+n).map((p,i)=>{
-    const idx=i+start,d=new Date(2027,0,idx+8),label=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
-    return '<button type="button" id="carousel-2027-01-'+String(idx+8).padStart(2,'0')+'" aria-pressed="'+(idx===6)+'" data-day="'+idx+'" aria-label="'+(idx===6?'selected ':'')+'carousel flight '+(idx+1)+' of 13, '+label+' $'+p+'">'+label+'<b>$'+p+'</b></button>';
+  if(!trip)return;
+  const n=daysAcross(),outside=!inRange(trip.day);
+  stripStart=Math.min(lastDay-n+1,Math.max(firstDay,stripStart));
+  $('earlier').disabled=stripStart===firstDay;$('later').disabled=stripStart+n>lastDay;
+  $('strip').innerHTML=Array.from({length:n},(_,i)=>{
+    const day=stripStart+i,selected=day===trip.day;
+    const p=Math.min(...inventory({...trip,day}).map(f=>f.fares[state.cabin]));
+    const label=pretty(day,{weekday:'short',month:'short',day:'numeric'});
+    return '<button type="button" id="carousel-'+iso(day)+'" aria-pressed="'+selected+'" data-day="'+day+'" aria-label="'+label+', '+cols[state.cabin]+' from '+cash(p)+'">'+label+'<b>'+cash(p)+'</b></button>';
   }).join('');
+  document.querySelector('.ribbon').hidden=outside;
 }
-$('earlier').onclick=()=>{offset--;renderStrip()};$('later').onclick=()=>{offset++;renderStrip()};
+$('earlier').onclick=()=>{stripStart-=daysAcross()-1;renderStrip()};
+$('later').onclick=()=>{stripStart+=daysAcross()-1;renderStrip()};
 $('strip').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(+b.dataset.day===6){offset=6;renderStrip();return}
-  popup('Date preview only','The saved price calendar shows fares for nearby dates. Full flight results are available only for January 14.');
+  const day=Number(b.dataset.day);
+  if(inRange(day))displayTrip({...trip,day});
 };
-$('miles').onclick=()=>popup('Cash fares only','The saved search did not include award fares.');
-window.addEventListener('resize',renderStrip);
+$('miles').onclick=()=>popup('Cash fares only','This demo shows one-way fares in USD.');
+window.addEventListener('resize',()=>{
+  if(!cal.hidden)showCalendar();
+  if(!trip)return;
+  stripStart=trip.day-Math.floor(daysAcross()/2);renderStrip();
+});
 function segmentText(f,i){
-  const [num,model]=f.legs[i],route=f.via?(i===0?'JFK - '+f.via:f.via+' - DFW')+'  ':'';
-  return route+'AA '+num+' • '+model+'-'+aircraft[model]
+  const [num,model]=f.legs[i],route=f.via?(i===0?trip.origin+' - '+f.via:f.via+' - '+trip.destination)+'  ':'';
+  return route+'AA '+num+' • '+model+'-'+aircraft[model];
+}
+function fareCell(f,c,i){
+  const amount=cash(f.fares[i]),group=trip.passengers>1?cash(f.fares[i]*trip.passengers)+' total for '+trip.passengers:'';
+  const label=c+' '+amount+' per person'+(group?', '+group:'')+', view fare details';
+  return '<button class="fare'+(i===state.cabin?' active':'')+'" data-intent="'+i+'" aria-label="'+label+'">'+
+    '<span>One way from '+icon('down')+'</span><strong>'+amount+'</strong>'+(group?'<small>'+group+'</small>':'')+'</button>';
 }
 function row(f){
-  const stops=f.via?'1 stop ('+f.via+')':'Nonstop',details='for JFK to DFW, departing at '+f.dep+' '+stops;
+  const stops=f.via?'1 stop ('+f.via+')':'Nonstop',details='for '+trip.origin+' to '+trip.destination+', departing at '+f.dep+' '+stops;
+  const nextDay=f.arrival>=1440?'<sup aria-label="next day">+1</sup>':'';
   return '<article class="itin matrix" data-index="'+f.index+'"><div class="segment">'+
-    '<div class="times"><span>'+f.dep+'</span><span class="track">'+icon('plane')+'</span><span>'+f.arr+'</span></div>'+
-    '<div class="op"><span>JFK</span><span>'+f.duration+' • '+stops+'</span><span>DFW</span></div>'+
+    '<div class="times"><span>'+f.dep+'</span><span class="track">'+icon('plane')+'</span><span>'+f.arr+nextDay+'</span></div>'+
+    '<div class="op"><span>'+trip.origin+'</span><span>'+f.duration+' • '+stops+'</span><span>'+trip.destination+'</span></div>'+
     '<div class="wifi">'+icon('wifi')+' &nbsp; Free Wi-Fi for AAdvantage® members</div>'+
     '<div class="planes">'+f.legs.map((l,i)=>icon('plane')+segmentText(f,i)).join('<br>')+'</div>'+
-    '<div class="details"><button data-intent="detail" aria-label="Details , '+details+'">Details</button> &nbsp;|&nbsp; <button data-intent="seats" aria-label="Seats (view only) , '+details+'">Seats (view only)</button>'+(f.layover?' &nbsp; Extended layover':'')+'</div></div>'+
-    cols.map((c,i)=>'<button class="fare" data-intent="'+i+'" aria-label="'+c+' One way from $'+f.fares[i]+' The lowest fare in the '+c+' fare list starts at $'+f.fares[i]+' One way, per person. Click here for more fare options"><span>One way from '+icon('down')+'</span><strong>$'+f.fares[i]+'</strong></button>').join('')+'</article>';
+    '<div class="details"><button data-intent="detail" aria-label="Details '+details+'">Details</button> &nbsp;|&nbsp; <button data-intent="seats" aria-label="Seats (view only) '+details+'">Seats (view only)</button>'+(f.layover?' &nbsp; Extended layover':'')+'</div></div>'+
+    cols.map((c,i)=>fareCell(f,c,i)).join('')+'</article>';
 }
 $('flights').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   const intent=b.dataset.intent,flight=all[+b.closest('article').dataset.index];
-  if(intent==='seats')return popup('Seats unavailable','Seat maps were not part of the saved search.');
+  if(intent==='seats')return popup('Seats unavailable','This demo ends at fare comparison.');
   const label=flight.legs.map((l,i)=>segmentText(flight,i)).join('\n');
-  const info='JFK '+flight.dep+' to DFW '+flight.arr+'\nJanuary 14, 2027\n'+flight.duration+' • '+(flight.via?'1 stop in '+flight.via:'Nonstop')+'\n\n'+label;
+  const info=trip.origin+' '+flight.dep+' on '+fullDate(trip.day)+'\n'+trip.destination+' '+flight.arr+' on '+fullDate(trip.day+Math.floor(flight.arrival/1440))+
+    '\n'+flight.duration+' • '+(flight.via?'1 stop in '+flight.via:'Nonstop')+'\n\n'+label;
   if(intent==='detail')return popup('Flight details',info);
-  popup(cols[+intent]+' from $'+flight.fares[+intent],info+'\n\nOne way, per person. This demo ends at fare comparison.');
+  const price=flight.fares[+intent];
+  popup(cols[+intent]+' from '+cash(price),info+'\n\n'+cash(price)+' per person, '+cash(price*trip.passengers)+' total.\nThis demo ends at fare comparison.');
 };
 function update(){
   const list=selectRows(all,state);
   heads.forEach((b,i)=>{
     const isSorted=state.sort[0]===String(i),asc=isSorted&&state.sort[1]==='+';
     b.innerHTML=cols[i]+'<span aria-hidden="true">'+(!isSorted?'⇵':asc?'↑':'↓')+'</span>';
-    b.setAttribute('aria-label','Sort by '+cols[i]+' Fare Products, '+(isSorted?(asc?'ascending':'descending'):'not sorted')+', press to sort prices '+(asc?'high to low':'low to high')+' '+cols[i]);
+    b.setAttribute('aria-label','Sort by '+cols[i]+' fare, '+(isSorted?(asc?'ascending':'descending'):'not sorted')+', press to sort '+(asc?'high to low':'low to high'));
   });
+  const source=isReplay(trip)?'Saved on December 16, 2026.':'Simulated flights.';
+  $('source').textContent=source+(inRange(trip.day)?' Calendar prices show the lowest '+cols[state.cabin]+' fare per person before filters.':'');
+  $('fareBasis').textContent='One way per person, USD • '+trip.passengers+(trip.passengers===1?' passenger':' passengers');
   $('flights').innerHTML=list.map(row).join('');
   $('noMatch').hidden=list.length>0;
   $('count').textContent=list.length+(list.length===1?' result':' results');
-  $('applied').textContent=[state.direct?'Nonstop only':'',state.after>=0?'After '+Array.from($('cutoff').options).find(x=>+x.value===state.after).text:'',state.sort!=='listed'?Array.from($('sort').options).find(x=>x.value===state.sort).text:''].filter(Boolean).join(', ')||'None selected';
+  $('applied').textContent=[state.direct?'Nonstop only':'',state.after!==null?'Depart after '+clockTime(state.after):'',
+    state.before!==null?'Arrive before '+clockTime(state.before):'',
+    state.cap!==null?cols[state.cabin]+' up to '+cash(state.cap):'',
+    state.sort!=='listed'?Array.from($('sort').options).find(x=>x.value===state.sort).text:''].filter(Boolean).join(' • ')||'None selected';
+  renderStrip();
 }
-heads.forEach((b,i)=>b.onclick=()=>{state.sort=i+(state.sort===i+'+'?'-':'+');update()});
-function fillFilters(s){$('direct').checked=s.direct;$('cutoff').value=String(s.after);$('sort').value=s.sort}
+heads.forEach((b,i)=>b.onclick=()=>{
+  state.sort=i+(state.sort===i+'+'?'-':'+');
+  state.cabin=i;update();
+});
+function fillFilters(s){
+  $('direct').checked=s.direct;$('cutoff').value=s.after===null?'':clockTime(s.after);
+  $('deadline').value=s.before===null?'':clockTime(s.before);
+  $('cap').value=s.cap??'';$('cabin').value=String(s.cabin);$('sort').value=s.sort;
+  $('filterError').hidden=true;
+}
 $('filters').onclick=()=>{fillFilters(state);$('filterDialog').showModal()};
 $('clear').onclick=()=>fillFilters(initial);
 $('clearResults').onclick=()=>{state={...initial};update()};
+$('cabin').onchange=()=>{
+  if(/^[012]/.test($('sort').value))$('sort').value=$('cabin').value+$('sort').value[1];
+};
+$('sort').onchange=()=>{
+  if(/^[012]/.test($('sort').value))$('cabin').value=$('sort').value[0];
+};
 $('preferences').onsubmit=e=>{
-  e.preventDefault();state={direct:$('direct').checked,after:+$('cutoff').value,sort:$('sort').value};
+  e.preventDefault();
+  const after=readClock($('cutoff').value),before=readClock($('deadline').value),cap=$('cap').value===''?null:$('cap').valueAsNumber;
+  function invalid(id,msg){$('filterError').textContent=msg;$('filterError').hidden=false;$(id).focus()}
+  if(Number.isNaN(after)||Number.isNaN(before))return invalid(Number.isNaN(after)?'cutoff':'deadline','Enter a local time like 3:00 PM or 15:00, or leave it blank.');
+  if(!$('cap').validity.valid||cap!==null&&!Number.isFinite(cap))return invalid('cap','Enter a price of $0 or more with up to two decimal places.');
+  state={direct:$('direct').checked,after,before,cap,cabin:Number($('cabin').value),sort:$('sort').value};
   $('filterDialog').close();update();$('filters').scrollIntoView({block:'center'});
 };
+function displayTrip(t){
+  trip=t;all=inventory(t);depart.value=fmt(t.day);
+  const {origin:a,destination:b,day,passengers:p}=t;
+  const date=shortDate(day),pax=p+(p===1?' passenger':' passengers');
+  $('toggle').setAttribute('aria-label','Modify search, '+a+' to '+b+', '+fullDate(day)+', '+pax);
+  $('toggle').innerHTML='<b>'+a+' &nbsp; → &nbsp; '+b+'</b><span>'+icon('date')+date+'</span><span>'+icon('person')+p+'</span><b>'+icon('glass')+' Modify '+icon('down')+'</b>';
+  $('route').textContent=airports[a][1]+' to '+airports[b][1];
+  $('tripdate').dateTime=iso(day);
+  $('tripdate').textContent=pretty(day,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  stripStart=day-Math.floor(daysAcross()/2);
+  update();
+}
 function searchForm(clear){
-  if(clear){form.reset();state={...initial};$('flights').replaceChildren();offset=6}
+  if(clear){form.reset();state={...initial}}
+  trip=null;all=[];$('flights').replaceChildren();
   closeCalendar();syncTrip();$('note').hidden=true;$('searchpage').hidden=false;$('results').hidden=true;
   window.scrollTo(0,0);$('searchpage').focus({preventScroll:true});
 }
 $('reset').onclick=()=>searchForm(true);
 $('toggle').onclick=()=>searchForm(false);
-$('example').onclick=()=>{
-  one.checked=true;syncTrip();from.value=data.origin;to.value=data.destination;depart.value=data.departure;select.value='1';$('flightSearchForm.tripType.redeemMiles').checked=false;
-  $('note').hidden=true;$('flightSearchForm.button.reSubmit').focus();
-};
 form.onsubmit=e=>{
   e.preventDefault();
-  if(!one.checked||from.value.trim().toUpperCase()!==data.origin||to.value.trim().toUpperCase()!==data.destination||depart.value.trim()!==data.departure||select.value!=='1'||$('flightSearchForm.tripType.redeemMiles').checked){
-    $('note').textContent=selectInstructions();$('note').hidden=false;$('note').scrollIntoView({block:'nearest'});return;
+  const t={origin:from.value.trim().toUpperCase(),destination:to.value.trim().toUpperCase(),day:parseDay(depart.value),passengers:Number(select.value)};
+  const error=!one.checked?'Choose One way. Round trips are unavailable in this demo.':
+    $('flightSearchForm.tripType.redeemMiles').checked?'Uncheck Redeem miles. This demo supports cash fares only.':searchError(t);
+  if(error){
+    $('note').textContent=error;$('note').hidden=false;$('note').scrollIntoView({block:'nearest'});return;
   }
-  state={...initial};offset=6;renderStrip();update();closeCalendar();
-  $('searchpage').hidden=true;$('results').hidden=false;window.scrollTo(0,0);$('results').focus({preventScroll:true});
+  state={...initial};closeCalendar();
+  $('searchpage').hidden=true;$('results').hidden=false;displayTrip(t);
+  window.scrollTo(0,0);$('results').focus({preventScroll:true});
 };
 syncTrip();
+
 </script>
 </body>
 </html>
